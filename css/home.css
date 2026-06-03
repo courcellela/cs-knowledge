@@ -1,0 +1,384 @@
+/*
+ * FILE: css/home.css
+ * PURPOSE: Styles specific to the home/level selector page (index.html).
+ * Covers the hero header, level selector cards, category filter, and how-it-works section.
+ */
+
+/* === SECTION: HERO HEADER === */
+/* Main hero area — logo, tagline, lifetime stats */
+.hero {
+  text-align: center;                      /* Centered content for hero */
+  padding: 48px 20px 32px;                 /* Generous vertical padding */
+}
+
+/* Logo — rocket emoji + app name, large and playful (space theme) */
+.hero-logo {
+  font-size: 56px;                         /* Large emoji/icon */
+  margin-bottom: 8px;
+  display: block;
+  animation: float 3s ease-in-out infinite; /* Gentle floating for whimsy */
+}
+
+/* App title — "CS Knowledge" in Fredoka One, big and bold */
+.hero-title {
+  font-family: var(--font-display);        /* Fredoka One */
+  font-size: var(--text-5xl);              /* 48px — largest heading */
+  color: var(--color-primary);             /* Vivid purple brand color */
+  margin-bottom: 8px;
+  letter-spacing: -0.02em;                 /* Slight letter spacing for display font */
+}
+
+/* Tagline — friendly subtitle below the title */
+.hero-tagline {
+  font-size: var(--text-xl);               /* 20px */
+  color: var(--color-text-muted);          /* Muted gray for contrast */
+  margin-bottom: 24px;
+  max-width: 500px;                        /* Constrain width for readability */
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Lifetime stats bar — shows total questions answered and accuracy */
+.hero-stats {
+  display: flex;                           /* Horizontal layout */
+  justify-content: center;                 /* Center the stat items */
+  gap: 32px;                               /* Space between stat items */
+  flex-wrap: wrap;                         /* Wrap on small screens */
+}
+
+/* Individual stat display — number + label */
+.hero-stat {
+  text-align: center;
+}
+
+/* Stat number — large, bold, Fredoka One */
+.hero-stat-number {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);              /* 30px */
+  color: var(--color-primary);             /* Purple */
+}
+
+/* Stat label — small, muted text below the number */
+.hero-stat-label {
+  font-size: var(--text-sm);               /* 14px */
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+
+/* === SECTION: LEVEL SELECTOR GRID === */
+/* Grid container for the three level cards */
+.level-grid {
+  display: grid;                           /* CSS grid for card layout */
+  grid-template-columns: repeat(3, 1fr);   /* 3 equal columns on desktop */
+  gap: 24px;                               /* Space between cards */
+  padding: 24px 0 48px;
+  max-width: 1000px;                       /* Slightly narrower than max container */
+  margin: 0 auto;                          /* Center the grid */
+}
+
+/* === SECTION: LEVEL CARDS === */
+/* Individual level card — clickable card with tinted background */
+.level-card {
+  display: flex;                           /* Flex column layout */
+  flex-direction: column;
+  align-items: center;                     /* Center content horizontally */
+  text-align: center;
+  padding: 32px 24px;                      /* Generous internal padding */
+  border-radius: var(--radius-lg);         /* Large rounded corners */
+  border: 2px solid transparent;           /* Transparent border — colored per level */
+  border-bottom-width: 4px;
+  cursor: pointer;                         /* Pointer cursor for clickability */
+  transition: all 0.3s ease;               /* Smooth hover transition */
+  position: relative;                      /* For badge positioning */
+  box-shadow: var(--shadow-card);          /* Cartoon depth shadow */
+}
+
+/* Level card hover — subtle lift and shadow change */
+.level-card:hover {
+  transform: translateY(-4px);             /* Lift up on hover */
+  box-shadow: var(--shadow-md);            /* Bigger shadow when lifted */
+}
+
+/* Level card active — press down effect */
+.level-card:active {
+  transform: translateY(0px);              /* Press back down */
+  border-bottom-width: 2px;
+}
+
+/* Basic level card — cyan themed */
+.level-card-basic {
+  background: linear-gradient(135deg, #ecfeff 0%, #cffafe 100%);  /* Light cyan gradient */
+  border-color: var(--level-basic);                                /* Cyan border */
+}
+
+/* Intermediate level card — orange themed */
+.level-card-intermediate {
+  background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);  /* Light orange gradient */
+  border-color: var(--level-intermediate);                         /* Orange border */
+}
+
+/* Advanced level card — pink themed */
+.level-card-advanced {
+  background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%);  /* Light pink gradient */
+  border-color: var(--level-advanced);                             /* Pink border */
+}
+
+/* Level card icon — large emoji at the top */
+.level-card-icon {
+  font-size: 48px;                         /* Large emoji */
+  margin-bottom: 12px;
+}
+
+/* Level card title — Fredoka One heading */
+.level-card-title {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);              /* 24px */
+  margin-bottom: 4px;
+}
+
+/* Level card description — body text below title */
+.level-card-description {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+/* Level card topic tags — small badge row */
+.level-card-topics {
+  display: flex;                           /* Horizontal row */
+  flex-wrap: wrap;                         /* Wrap to next line if needed */
+  gap: 6px;                                /* Tight spacing */
+  justify-content: center;                 /* Center tags */
+  margin-bottom: 16px;
+}
+
+/* Individual topic tag badge */
+.level-card-topic {
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  background: rgba(255, 255, 255, 0.7);   /* Semi-transparent white */
+  color: var(--color-text-muted);
+}
+
+/* Question count label below topics */
+.level-card-count {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+
+/* CTA button on level cards — colored per level */
+.level-card .btn {
+  margin-top: auto;                        /* Push button to bottom of flex card */
+}
+
+/* Button variants for each level */
+.btn-basic {
+  background: var(--level-basic);
+  border-color: #0891b2;                   /* Darker cyan for border */
+  color: #ffffff;
+}
+
+.btn-intermediate {
+  background: var(--level-intermediate);
+  border-color: #c2410c;                   /* Darker orange for border */
+  color: #ffffff;
+}
+
+.btn-advanced {
+  background: var(--level-advanced);
+  border-color: #be185d;                   /* Darker pink for border */
+  color: #ffffff;
+}
+
+/* Button hover states */
+.btn-basic:hover { background: #0891b2; }
+.btn-intermediate:hover { background: #c2410c; }
+.btn-advanced:hover { background: #be185d; }
+
+/* === SECTION: CATEGORY FILTER === */
+/* Container for the category filter section */
+.category-filter {
+  padding: 24px 0 48px;
+  text-align: center;
+}
+
+/* "Filter by Category" label */
+.category-filter-label {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  margin-bottom: 16px;
+  color: var(--color-text);
+}
+
+/* Horizontal scrollable row of category pills */
+.category-pills {
+  display: flex;                           /* Horizontal row */
+  gap: 8px;                                /* Space between pills */
+  overflow-x: auto;                        /* Horizontal scroll on mobile */
+  padding-bottom: 8px;                     /* Space for scrollbar */
+  -webkit-overflow-scrolling: touch;       /* Smooth iOS scrolling */
+  scrollbar-width: thin;                   /* Thin scrollbar on Firefox */
+  justify-content: center;                 /* Center on desktop */
+  flex-wrap: wrap;                         /* Wrap on wider screens */
+}
+
+/* Individual category pill button */
+.category-pill {
+  display: inline-flex;                    /* Flex for dot + text */
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: var(--radius-full);
+  border: 2px solid var(--color-border);
+  background: var(--color-surface);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;                     /* Prevent text wrapping */
+}
+
+/* Category pill hover — border color changes to primary */
+.category-pill:hover {
+  border-color: var(--color-primary);
+  background: var(--color-surface-2);
+}
+
+/* Active/selected pill — filled background */
+.category-pill.active {
+  background: var(--color-primary);
+  color: #ffffff;
+  border-color: var(--color-primary-dark);
+}
+
+/* Colored dot indicator for each category */
+.category-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;                      /* Circle */
+  display: inline-block;
+}
+
+/* === SECTION: HOW IT WORKS === */
+/* Container for the three-step "How It Works" section */
+.how-it-works {
+  text-align: center;
+  padding: 48px 0;
+}
+
+/* Section heading for "How It Works" */
+.how-it-works h2 {
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  margin-bottom: 32px;
+}
+
+/* Grid of three step cards */
+.how-it-works-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);   /* 3 equal columns */
+  gap: 24px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Individual step card — minimal style */
+.step-card {
+  padding: 24px 16px;
+}
+
+/* Step number or icon — large display */
+.step-icon {
+  font-size: 40px;
+  margin-bottom: 12px;
+}
+
+/* Step title */
+.step-title {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  margin-bottom: 8px;
+}
+
+/* Step description */
+.step-description {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+/* Note at bottom of how-it-works — italic, muted */
+.how-it-works-note {
+  margin-top: 24px;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+/* === SECTION: FOOTER === */
+/* Simple footer with copyright */
+.footer {
+  text-align: center;
+  padding: 32px 20px;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  border-top: 1px solid var(--color-border);
+  margin-top: 48px;
+}
+
+/* === SECTION: RESPONSIVE — MOBILE (< 768px) === */
+@media (max-width: 767px) {
+  /* Stack level cards vertically */
+  .level-grid {
+    grid-template-columns: 1fr;            /* Single column */
+    gap: 16px;
+  }
+
+  /* Smaller hero text on mobile */
+  .hero-title {
+    font-size: var(--text-3xl);           /* 30px — reduced from 48px */
+  }
+
+  /* Stack hero stats vertically */
+  .hero-stats {
+    flex-direction: column;                /* Vertical stack */
+    gap: 12px;
+    align-items: center;
+  }
+
+  /* Stack how-it-works cards vertically */
+  .how-it-works-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Category pills scroll horizontally */
+  .category-pills {
+    justify-content: flex-start;           /* Left-align for scrolling */
+    padding-bottom: 12px;
+  }
+}
+
+/* === SECTION: RESPONSIVE — TABLET (768px–1024px) === */
+@media (min-width: 768px) and (max-width: 1024px) {
+  /* Level cards still in 3 columns but with less gap */
+  .level-grid {
+    gap: 16px;
+  }
+
+  /* Smaller padding on level cards for tablet */
+  .level-card {
+    padding: 24px 16px;
+  }
+}

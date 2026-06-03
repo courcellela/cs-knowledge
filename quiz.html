@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<!--
+  FILE: quiz.html
+  PURPOSE: Quiz interface page — the main interactive experience.
+  Features: sticky header with level badge and question counter, live correct/wrong
+  counter circles, animated progress bar, question card, answer option buttons,
+  and a "Next Question" button. No answer feedback is ever shown.
+-->
+<html lang="en">
+<head>
+  <!-- Meta tags for responsive design and character encoding -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Page title shown in browser tab -->
+  <title>CS Knowledge — Quiz</title>
+
+  <!-- Google Fonts: Nunito (body) and Fredoka One (display/headings) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- CSS stylesheets: global, animations, and quiz-specific -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/quiz.css">
+</head>
+<body>
+
+  <!-- === SECTION: QUIZ CONTAINER === -->
+  <!-- Main wrapper — centered max-width container -->
+  <div class="quiz-container">
+
+    <!-- === SECTION: STICKY HEADER BAR === -->
+    <!-- Fixed-position header that stays visible while scrolling -->
+    <header class="quiz-header">
+      <!-- Left section: back button + level badge -->
+      <div class="quiz-header-left">
+        <!-- Back button — circle with arrow, navigates to home -->
+        <button class="quiz-back-btn" id="quiz-back-btn" aria-label="Back to home">
+          ←
+        </button>
+        <!-- Level badge — shows emoji + level name (e.g. "🌙 Basic") -->
+        <span class="quiz-level-badge" id="quiz-level-badge">Loading...</span>
+      </div>
+
+      <!-- Center section: current question's category name -->
+      <div class="quiz-header-center" id="quiz-header-category">
+        <!-- Category name is set dynamically by JS -->
+      </div>
+
+      <!-- Right section: question counter (e.g. "Question 8 / 20") -->
+      <div class="quiz-header-right" id="question-counter">
+        Question 1 / 20
+      </div>
+    </header>
+
+    <!-- === SECTION: SCORE COUNTER === -->
+    <!-- Two large circular counter badges — always visible, prominent -->
+    <div class="score-counters">
+      <!-- GREEN counter — correct answers -->
+      <div class="counter-circle counter-correct">
+        <div class="counter-circle-badge" id="counter-correct">0</div>
+        <span class="counter-label">Correct</span>
+      </div>
+      <!-- RED counter — wrong answers -->
+      <div class="counter-circle counter-wrong">
+        <div class="counter-circle-badge" id="counter-wrong">0</div>
+        <span class="counter-label">Wrong</span>
+      </div>
+    </div>
+
+    <!-- === SECTION: PROGRESS BAR === -->
+    <!-- Full-width progress bar showing session progress -->
+    <div class="quiz-progress">
+      <div class="quiz-progress-track">
+        <!-- Animated gradient fill — width set dynamically by JS -->
+        <div class="quiz-progress-fill" id="quiz-progress-fill" style="width:0%;"></div>
+      </div>
+    </div>
+
+    <!-- === SECTION: QUESTION TRANSITION WRAPPER === -->
+    <!-- Wrapper that handles slide animations between questions -->
+    <div class="question-transition-wrapper">
+
+      <!-- === SECTION: QUESTION CARD === -->
+      <!-- White card containing question text, number badge, and category badge -->
+      <div class="question-card" id="question-card">
+        <!-- Top bar: question number badge + category badge -->
+        <div class="question-card-top">
+          <!-- Question number badge (e.g. "Question 3") -->
+          <span class="question-number-badge" id="question-number">Question 1</span>
+          <!-- Category badge — colored per category, set dynamically -->
+          <span class="question-category-badge" id="question-category">AI</span>
+        </div>
+        <!-- Question text — prominent, bold, readable -->
+        <p class="question-text" id="question-text">
+          Loading question...
+        </p>
+      </div>
+
+      <!-- === SECTION: ANSWER OPTIONS === -->
+      <!-- Container for the 4 answer option buttons (A-D) -->
+      <!-- Options are rendered dynamically by JS to maintain the no-reveal policy -->
+      <div class="answer-options" id="answer-options">
+        <!-- Option buttons are injected here by UI.renderOptions() -->
+      </div>
+
+      <!-- === SECTION: NEXT BUTTON === -->
+      <!-- "Next Question" or "See Results" button — appears after answer is selected -->
+      <div class="next-btn-container" id="next-btn-container" style="display:none;">
+        <button class="btn btn-primary btn-next" id="btn-next" style="display:none;">
+          Next Question →
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- JavaScript files loaded at the end for performance -->
+  <!-- Questions database (2010 questions across 20 categories, 3 levels) -->
+  <script src="js/questions.js"></script>
+  <!-- Storage module for localStorage operations -->
+  <script src="js/storage.js"></script>
+  <!-- Quiz engine for session management and scoring -->
+  <script src="js/quiz-engine.js"></script>
+  <!-- UI module for DOM manipulation -->
+  <script src="js/ui.js"></script>
+  <!-- Router module for page navigation -->
+  <script src="js/router.js"></script>
+  <!-- Main app initialization (runs on DOMContentLoaded) -->
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<!--
+  FILE: index.html
+  PURPOSE: Home page / level selector — the main entry point for CS Knowledge.
+  Features: hero header with lifetime stats, three level cards (Basic, Intermediate, Advanced),
+  category filter pills, and a "How It Works" section.
+-->
+<html lang="en">
+<head>
+  <!-- Meta tags for responsive design and character encoding -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Page title shown in browser tab -->
+  <title>CS Knowledge — Level Up Your CS Skills</title>
+
+  <!-- Google Fonts: Nunito (body) and Fredoka One (display/headings) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- CSS stylesheets: global, animations, and home-specific -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+
+  <!-- === SECTION: HERO HEADER === -->
+  <!-- Main hero area with brain logo, title, tagline, and lifetime stats -->
+  <header class="hero">
+    <!-- Rocket emoji logo with floating animation for space theme -->
+    <span class="hero-logo" aria-hidden="true">🚀</span>
+    <!-- Main app title using Fredoka One display font -->
+    <h1 class="hero-title">CS Knowledge</h1>
+    <!-- Friendly tagline that explains the app's purpose -->
+    <p class="hero-tagline">Level up your computer science skills — one question at a time 🚀</p>
+
+    <!-- Lifetime stats bar showing total questions answered and accuracy -->
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <!-- Total questions answered count (loaded from localStorage) -->
+        <span class="hero-stat-number" id="stat-total">0</span>
+        <span class="hero-stat-label">Questions Answered</span>
+      </div>
+      <div class="hero-stat">
+        <!-- Overall accuracy percentage (loaded from localStorage) -->
+        <span class="hero-stat-number" id="stat-accuracy">0%</span>
+        <span class="hero-stat-label">Accuracy</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- === SECTION: LEVEL SELECTOR === -->
+  <!-- Three large cards for each difficulty level -->
+  <div class="container">
+    <div class="level-grid">
+
+      <!-- BASIC LEVEL CARD — cyan themed, beginner friendly -->
+      <div class="level-card level-card-basic animate-wiggle" data-level="basic" role="button" tabindex="0" aria-label="Start Basic Quiz">
+        <!-- Crescent moon emoji represents gentle start in space theme -->
+        <span class="level-card-icon" aria-hidden="true">🌙</span>
+        <!-- Badge showing the level name -->
+        <span class="badge" style="background:#06b6d422;color:#06b6d4;margin-bottom:8px;">BASIC</span>
+        <!-- Card title — "Getting Started" -->
+        <h3 class="level-card-title">Getting Started</h3>
+        <!-- Short description of what this level covers -->
+        <p class="level-card-description">Definitions, concepts, and foundational knowledge</p>
+        <!-- Row of topic tag badges previewing what's covered -->
+        <div class="level-card-topics">
+          <span class="level-card-topic">Variables</span>
+          <span class="level-card-topic">Loops</span>
+          <span class="level-card-topic">HTTP</span>
+          <span class="level-card-topic">SQL</span>
+          <span class="level-card-topic">Git</span>
+        </div>
+        <!-- Question count label -->
+        <span class="level-card-count">~700 questions</span>
+        <!-- Call-to-action button in cyan -->
+        <button class="btn btn-basic">Start Basic Quiz →</button>
+      </div>
+
+      <!-- INTERMEDIATE LEVEL CARD — orange themed, warming up -->
+      <div class="level-card level-card-intermediate animate-wiggle" data-level="intermediate" role="button" tabindex="0" aria-label="Start Intermediate Quiz">
+        <!-- Comet emoji represents energy and speed in space theme -->
+        <span class="level-card-icon" aria-hidden="true">☄️</span>
+        <!-- Badge showing the level name -->
+        <span class="badge" style="background:#f9731622;color:#f97316;margin-bottom:8px;">INTERMEDIATE</span>
+        <!-- Card title — "Level Up" -->
+        <h3 class="level-card-title">Level Up</h3>
+        <!-- Description of intermediate content -->
+        <p class="level-card-description">Applied knowledge, patterns, and problem solving</p>
+        <!-- Topic tag badges for intermediate level -->
+        <div class="level-card-topics">
+          <span class="level-card-topic">OOP</span>
+          <span class="level-card-topic">APIs</span>
+          <span class="level-card-topic">DB Design</span>
+          <span class="level-card-topic">OS Concepts</span>
+          <span class="level-card-topic">Algorithms</span>
+        </div>
+        <!-- Question count label -->
+        <span class="level-card-count">~800 questions</span>
+        <!-- Call-to-action button in orange -->
+        <button class="btn btn-intermediate">Start Intermediate Quiz →</button>
+      </div>
+
+      <!-- ADVANCED LEVEL CARD — pink themed, expert territory -->
+      <div class="level-card level-card-advanced animate-wiggle" data-level="advanced" role="button" tabindex="0" aria-label="Start Advanced Quiz">
+        <!-- Lightning emoji represents expertise and challenge -->
+        <span class="level-card-icon" aria-hidden="true">⚡</span>
+        <!-- Badge showing the level name -->
+        <span class="badge" style="background:#ec489922;color:#ec4899;margin-bottom:8px;">ADVANCED</span>
+        <!-- Card title — "Expert Zone" -->
+        <h3 class="level-card-title">Expert Zone</h3>
+        <!-- Description of advanced content -->
+        <p class="level-card-description">Deep theory, architecture, and expert-level challenges</p>
+        <!-- Topic tag badges for advanced level -->
+        <div class="level-card-topics">
+          <span class="level-card-topic">Compilers</span>
+          <span class="level-card-topic">ML</span>
+          <span class="level-card-topic">Security</span>
+          <span class="level-card-topic">Theory</span>
+          <span class="level-card-topic">Architecture</span>
+        </div>
+        <!-- Question count label -->
+        <span class="level-card-count">~500 questions</span>
+        <!-- Call-to-action button in pink -->
+        <button class="btn btn-advanced">Start Advanced Quiz →</button>
+      </div>
+
+    </div>
+
+    <!-- === SECTION: CATEGORY FILTER === -->
+    <!-- Horizontal scrollable row of category pills to filter questions -->
+    <div class="category-filter">
+      <!-- Section label -->
+      <h2 class="category-filter-label">Filter by Category</h2>
+      <!-- Row of clickable pill buttons — one per category plus "All" -->
+      <div class="category-pills" id="category-pills">
+        <!-- "All Categories" is selected by default -->
+        <button class="category-pill active" data-category="all">
+          <span class="category-dot" style="background:var(--color-primary);"></span>
+          All Categories
+        </button>
+        <!-- Each category pill has a colored dot indicating its category color -->
+        <button class="category-pill" data-category="Artificial Intelligence">
+          <span class="category-dot" style="background:#6366f1;"></span> AI
+        </button>
+        <button class="category-pill" data-category="Machine Learning">
+          <span class="category-dot" style="background:#6366f1;"></span> ML
+        </button>
+        <button class="category-pill" data-category="Software Development">
+          <span class="category-dot" style="background:#6c47ff;"></span> Software Dev
+        </button>
+        <button class="category-pill" data-category="Web Development">
+          <span class="category-dot" style="background:#6c47ff;"></span> Web Dev
+        </button>
+        <button class="category-pill" data-category="Databases">
+          <span class="category-dot" style="background:#14b8a6;"></span> Databases
+        </button>
+        <button class="category-pill" data-category="Networking">
+          <span class="category-dot" style="background:#14b8a6;"></span> Networking
+        </button>
+        <button class="category-pill" data-category="Operating Systems">
+          <span class="category-dot" style="background:#06b6d4;"></span> OS
+        </button>
+        <button class="category-pill" data-category="Data Structures">
+          <span class="category-dot" style="background:#06b6d4;"></span> Data Structures
+        </button>
+        <button class="category-pill" data-category="Algorithms">
+          <span class="category-dot" style="background:#06b6d4;"></span> Algorithms
+        </button>
+        <button class="category-pill" data-category="Computer Architecture">
+          <span class="category-dot" style="background:#f97316;"></span> Comp Arch
+        </button>
+        <button class="category-pill" data-category="Cybersecurity">
+          <span class="category-dot" style="background:#ef4444;"></span> Security
+        </button>
+        <button class="category-pill" data-category="Cloud Computing">
+          <span class="category-dot" style="background:#6366f1;"></span> Cloud
+        </button>
+        <button class="category-pill" data-category="DevOps">
+          <span class="category-dot" style="background:#f97316;"></span> DevOps
+        </button>
+        <button class="category-pill" data-category="Mobile Development">
+          <span class="category-dot" style="background:#22c55e;"></span> Mobile
+        </button>
+        <button class="category-pill" data-category="Programming Languages">
+          <span class="category-dot" style="background:#6c47ff;"></span> Prog Langs
+        </button>
+        <button class="category-pill" data-category="Software Engineering">
+          <span class="category-dot" style="background:#6c47ff;"></span> SW Eng
+        </button>
+        <button class="category-pill" data-category="Computer Science Theory">
+          <span class="category-dot" style="background:#ec4899;"></span> CS Theory
+        </button>
+        <button class="category-pill" data-category="Linux & Command Line">
+          <span class="category-dot" style="background:#f97316;"></span> Linux
+        </button>
+        <button class="category-pill" data-category="Version Control">
+          <span class="category-dot" style="background:#fbbf24;"></span> Git/VCS
+        </button>
+        <button class="category-pill" data-category="API Design">
+          <span class="category-dot" style="background:#14b8a6;"></span> API Design
+        </button>
+      </div>
+    </div>
+
+    <!-- === SECTION: HOW IT WORKS === -->
+    <!-- Three-step guide explaining how the platform works -->
+    <section class="how-it-works">
+      <h2>How It Works</h2>
+      <!-- Three-column grid of step cards -->
+      <div class="how-it-works-grid">
+        <!-- Step 1: Choose your level -->
+        <div class="step-card">
+          <div class="step-icon" aria-hidden="true">🎯</div>
+          <h3 class="step-title">Choose your level</h3>
+          <p class="step-description">Pick Basic, Intermediate, or Advanced — or filter by category to focus on specific topics.</p>
+        </div>
+        <!-- Step 2: Answer questions -->
+        <div class="step-card">
+          <div class="step-icon" aria-hidden="true">💡</div>
+          <h3 class="step-title">Answer questions</h3>
+          <p class="step-description">Select from 4 multiple choice options. No pressure — just learn at your own pace.</p>
+        </div>
+        <!-- Step 3: Track your score -->
+        <div class="step-card">
+          <div class="step-icon" aria-hidden="true">📊</div>
+          <h3 class="step-title">Track your score</h3>
+          <p class="step-description">Watch your correct/wrong counters grow. We track your progress but never reveal individual answers — learn by doing!</p>
+        </div>
+      </div>
+      <!-- Note about the no-reveal policy -->
+      <p class="how-it-works-note">We track your score but never reveal the answer — learn by doing!</p>
+    </section>
+  </div>
+
+  <!-- === SECTION: FOOTER === -->
+  <!-- Simple footer with copyright information -->
+  <footer class="footer">
+    <p>CS Knowledge — Built with 💜 for curious minds. © 2026</p>
+  </footer>
+
+  <!-- JavaScript files loaded at the end for performance -->
+  <!-- Questions database (2010 questions across 20 categories, 3 levels) -->
+  <script src="js/questions.js"></script>
+  <!-- Storage module for localStorage operations -->
+  <script src="js/storage.js"></script>
+  <!-- Quiz engine for session management and scoring -->
+  <script src="js/quiz-engine.js"></script>
+  <!-- UI module for DOM manipulation -->
+  <script src="js/ui.js"></script>
+  <!-- Router module for page navigation -->
+  <script src="js/router.js"></script>
+  <!-- Main app initialization (runs on DOMContentLoaded) -->
+  <script src="js/main.js"></script>
+</body>
+</html>

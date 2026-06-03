@@ -1,0 +1,381 @@
+/*
+ * FILE: css/quiz.css
+ * PURPOSE: Styles specific to the quiz interface page (quiz.html).
+ * Covers the sticky header, score counters, progress bar, question card,
+ * answer option buttons, and transitions between questions.
+ */
+
+/* === SECTION: QUIZ PAGE LAYOUT === */
+/* Main quiz container — centered max-width for comfortable reading */
+.quiz-container {
+  max-width: 720px;                        /* Comfortable quiz width */
+  margin: 0 auto;                          /* Center horizontally */
+  padding: 0 20px 40px;                    /* Padding on sides and bottom */
+}
+
+/* === SECTION: STICKY HEADER BAR === */
+/* Top bar that stays visible while scrolling */
+.quiz-header {
+  display: flex;                           /* Horizontal layout */
+  align-items: center;                     /* Vertically center items */
+  justify-content: space-between;          /* Spread items across */
+  padding: 12px 0;
+  position: sticky;                        /* Stick to top on scroll */
+  top: 0;
+  background: var(--color-bg);             /* Match page background */
+  z-index: 100;                            /* Above other content */
+  border-bottom: 2px solid var(--color-border);  /* Subtle separation line */
+}
+
+/* Left section of header — back button + level badge */
+.quiz-header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Back button — small, circle, with arrow */
+.quiz-back-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;                      /* Circle */
+  border: 2px solid var(--color-border);
+  background: var(--color-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 18px;                         /* Arrow size */
+  transition: all 0.2s ease;
+}
+
+.quiz-back-btn:hover {
+  border-color: var(--color-primary);
+  background: var(--color-surface-2);
+}
+
+/* Level badge in header — pill with emoji + level name */
+.quiz-level-badge {
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  font-family: var(--font-body);
+}
+
+/* Center section — category name of current question */
+.quiz-header-center {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  font-weight: 600;
+  text-align: center;
+  flex: 1;                                 /* Take available space */
+}
+
+/* Right section — question counter */
+.quiz-header-right {
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  white-space: nowrap;                     /* Prevent wrapping */
+}
+
+/* === SECTION: SCORE COUNTER === */
+/* Container for the two circular counter badges */
+.score-counters {
+  display: flex;                           /* Side by side */
+  justify-content: center;                 /* Center them */
+  gap: 48px;                               /* Generous space between */
+  padding: 24px 0 16px;
+}
+
+/* Individual counter circle */
+.counter-circle {
+  display: flex;                           /* Flex column — number on top, label below */
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+/* The circular badge itself — prominent and colorful */
+.counter-circle-badge {
+  width: 72px;                             /* Large circle */
+  height: 72px;
+  border-radius: 50%;                      /* Perfect circle */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);        /* Fredoka One for numbers */
+  font-size: var(--text-3xl);               /* 30px — large number */
+  color: #ffffff;                           /* White text for contrast */
+  box-shadow: var(--shadow-card);           /* Cartoon depth */
+  border: 2px solid rgba(255,255,255,0.3);  /* Subtle inner border */
+  transition: transform 0.3s ease;          /* Smooth size transition */
+}
+
+/* Green counter — correct answers */
+.counter-correct .counter-circle-badge {
+  background: var(--color-green);           /* Green background */
+}
+
+/* Red counter — wrong answers */
+.counter-wrong .counter-circle-badge {
+  background: var(--color-red);             /* Red background */
+}
+
+/* Counter label text below the circle */
+.counter-label {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-muted);
+}
+
+/* === SECTION: PROGRESS BAR === */
+/* Container for the progress bar */
+.quiz-progress {
+  width: 100%;
+  padding: 8px 0 24px;
+}
+
+/* Progress bar track — rounded background */
+.quiz-progress-track {
+  width: 100%;
+  height: 12px;                            /* Thick bar for visibility */
+  background: var(--color-border);         /* Light gray track */
+  border-radius: var(--radius-full);       /* Fully rounded */
+  overflow: hidden;                        /* Clip the fill to the track shape */
+}
+
+/* Progress bar fill — animated, gradient, purple */
+.quiz-progress-fill {
+  height: 100%;
+  width: 0%;                               /* Set dynamically by JS */
+  background: linear-gradient(90deg, var(--color-primary), var(--color-primary-light));
+  border-radius: var(--radius-full);
+  transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);  /* Bouncy transition */
+  position: relative;
+}
+
+/* Optional shimmer effect on progress fill */
+.quiz-progress-fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,0.3),                 /* White shimmer */
+    transparent
+  );
+  animation: shimmer 2s infinite;           /* Continuous shimmer */
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* === SECTION: QUESTION CARD === */
+/* Main card containing the question text */
+.question-card {
+  background: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-bottom-width: 4px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 32px;
+  margin-bottom: 20px;
+  position: relative;                      /* For badge positioning */
+}
+
+/* Top bar inside question card — number badge + category badge */
+.question-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+/* Question number badge — small, top-left of card */
+.question-number-badge {
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-2);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+/* Category badge — small, top-right, colored per category */
+.question-category-badge {
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+/* Question text — prominent, bold, readable */
+.question-text {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--text-xl);               /* 20px — larger body */
+  line-height: 1.5;
+  color: var(--color-text);
+  margin-bottom: 8px;
+  min-height: 3em;                         /* At least 2-3 lines of space */
+}
+
+/* === SECTION: ANSWER OPTIONS === */
+/* Container for the answer option buttons */
+.answer-options {
+  display: flex;
+  flex-direction: column;                  /* Stack options vertically */
+  gap: 12px;                               /* Space between option buttons */
+  margin-bottom: 20px;
+}
+
+/* Individual answer option button */
+.answer-option {
+  display: flex;                           /* Horizontal layout */
+  align-items: center;                     /* Vertically center */
+  gap: 16px;                               /* Space between badge and text */
+  width: 100%;
+  padding: 16px 20px;
+  border-radius: var(--radius-md);         /* Medium rounded corners */
+  border: 2px solid var(--color-border);
+  border-bottom-width: 4px;                /* Cartoon 3D effect */
+  background: var(--color-surface);
+  cursor: pointer;                         /* Pointer cursor */
+  transition: all 0.2s ease;
+  text-align: left;                        /* Left-align text */
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  color: var(--color-text);
+}
+
+/* Answer option hover — highlight with primary border */
+.answer-option:hover:not(.disabled) {
+  background: var(--color-surface-2);      /* Light purple tint */
+  border-color: var(--color-primary);      /* Purple border */
+}
+
+/* Answer option selected state — filled primary, white text */
+.answer-option.selected {
+  background: var(--color-primary);        /* Solid purple */
+  border-color: var(--color-primary-dark);
+  color: #ffffff;                          /* White text on purple */
+}
+
+/* Letter badge circle — A, B, C, D on the left of each option */
+.answer-letter {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;                      /* Circle */
+  background: var(--color-surface-2);      /* Light purple tint */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: var(--text-sm);
+  color: var(--color-primary);
+  flex-shrink: 0;                          /* Don't shrink */
+  transition: all 0.2s ease;
+}
+
+/* Letter badge when option is selected — white on purple */
+.answer-option.selected .answer-letter {
+  background: rgba(255,255,255,0.2);       /* Semi-transparent white */
+  color: #ffffff;
+}
+
+/* Disabled state — no hover effects, muted */
+.answer-option.disabled {
+  cursor: default;                         /* Default cursor, not clickable */
+  opacity: 0.7;
+}
+
+.answer-option.disabled:hover {
+  background: var(--color-surface);
+  border-color: var(--color-border);
+}
+
+/* === SECTION: NEXT BUTTON === */
+/* Next question / See Results button */
+.next-btn-container {
+  text-align: center;                      /* Center the button */
+  min-height: 56px;                        /* Reserve space to prevent layout shift */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Next button — appears after answer is selected */
+.btn-next {
+  padding: 14px 48px;                      /* Larger padding for prominence */
+  font-size: var(--text-lg);               /* 18px */
+  animation: fadeIn 0.3s ease-out;         /* Fade in when appearing */
+}
+
+/* === SECTION: QUESTION TRANSITION CONTAINER === */
+/* Wrapper for question card + options — handles slide transitions */
+.question-transition-wrapper {
+  position: relative;
+  min-height: 300px;                       /* Minimum height to prevent collapse */
+}
+
+/* Slide animation classes are in animations.css */
+/* These are applied via JS when transitioning between questions */
+
+/* === SECTION: RESPONSIVE — MOBILE === */
+@media (max-width: 767px) {
+  /* Smaller counter circles on mobile */
+  .counter-circle-badge {
+    width: 56px;
+    height: 56px;
+    font-size: var(--text-2xl);            /* 24px — smaller number */
+  }
+
+  .score-counters {
+    gap: 32px;                             /* Reduce gap between counters */
+  }
+
+  /* Smaller question card padding on mobile */
+  .question-card {
+    padding: 20px;
+  }
+
+  /* Smaller question text on mobile */
+  .question-text {
+    font-size: var(--text-lg);             /* 18px instead of 20px */
+  }
+
+  /* Smaller answer option padding on mobile */
+  .answer-option {
+    padding: 12px 16px;
+    font-size: var(--text-sm);
+  }
+
+  /* Smaller letter badge on mobile */
+  .answer-letter {
+    width: 30px;
+    height: 30px;
+    font-size: var(--text-xs);
+  }
+
+  /* Hide category name in header on mobile */
+  .quiz-header-center {
+    display: none;
+  }
+
+  /* Smaller quiz container padding */
+  .quiz-container {
+    padding: 0 12px 24px;
+  }
+}

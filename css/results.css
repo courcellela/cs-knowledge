@@ -1,0 +1,341 @@
+/*
+ * FILE: css/results.css
+ * PURPOSE: Styles specific to the session results page (results.html).
+ * Covers the celebration header, score breakdown, category performance,
+ * motivational message, action buttons, and lifetime stats mini-card.
+ */
+
+/* === SECTION: RESULTS PAGE LAYOUT === */
+/* Main results container — centered with max-width */
+.results-container {
+  max-width: 720px;                        /* Comfortable width for results */
+  margin: 0 auto;                          /* Center horizontally */
+  padding: 0 20px 48px;                    /* Padding on sides and bottom */
+}
+
+/* === SECTION: CELEBRATION HEADER === */
+/* Top section — big emoji, large percentage, encouraging message */
+.results-hero {
+  text-align: center;
+  padding: 48px 20px 32px;
+}
+
+/* Celebration emoji — large, bouncy */
+.results-emoji {
+  font-size: 72px;                         /* Very large emoji */
+  display: block;
+  margin-bottom: 16px;
+  animation: bounceIn 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55);  /* Bouncy entry */
+}
+
+/* Encouragement title — "Outstanding!", "Great Job!", etc. */
+.results-title {
+  font-family: var(--font-display);
+  font-size: var(--text-4xl);              /* 36px — large heading */
+  margin-bottom: 8px;
+  animation: fadeIn 0.6s ease-out 0.2s both;  /* Delayed fade-in */
+}
+
+/* Large percentage score — Fredoka One, huge */
+.results-percentage {
+  font-family: var(--font-display);
+  font-size: 80px;                         /* Very large — the main focus */
+  color: var(--color-primary);
+  line-height: 1;
+  margin-bottom: 8px;
+  animation: bounceIn 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55) 0.3s both;
+}
+
+/* Subtitle text below percentage */
+.results-subtitle {
+  font-size: var(--text-lg);
+  color: var(--color-text-muted);
+}
+
+/* === SECTION: SCORE BREAKDOWN CARD === */
+/* Card showing correct vs wrong counts, total, duration, level info */
+.score-breakdown {
+  display: flex;                           /* Flex layout for columns */
+  justify-content: space-around;           /* Space items evenly */
+  align-items: center;
+  padding: 32px;
+  margin-bottom: 24px;
+  animation: fadeIn 0.6s ease-out 0.4s both;
+}
+
+/* Individual score item (correct count, wrong count, etc.) */
+.score-item {
+  text-align: center;
+}
+
+/* Large number in score item */
+.score-item-number {
+  font-family: var(--font-display);
+  font-size: var(--text-4xl);              /* 36px */
+  display: block;
+}
+
+/* Green text for correct count */
+.score-item-number.correct {
+  color: var(--color-green);
+}
+
+/* Red text for wrong count */
+.score-item-number.wrong {
+  color: var(--color-red);
+}
+
+/* Label below score number */
+.score-item-label {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Divider line between score items */
+.score-divider {
+  width: 2px;
+  height: 60px;
+  background: var(--color-border);
+}
+
+/* Secondary info row — total, duration, level, category */
+.score-info {
+  display: flex;
+  flex-wrap: wrap;                         /* Wrap on small screens */
+  justify-content: center;
+  gap: 16px 24px;                          /* Vertical and horizontal gap */
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-border);
+}
+
+/* Individual info item */
+.score-info-item {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+/* Bold value inside info item */
+.score-info-value {
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+/* === SECTION: CATEGORY PERFORMANCE === */
+/* Heading for category breakdown section */
+.category-performance-title {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  margin-bottom: 16px;
+  text-align: center;
+  animation: fadeIn 0.6s ease-out 0.5s both;
+}
+
+/* List of category performance items */
+.category-performance-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 32px;
+  animation: fadeIn 0.6s ease-out 0.6s both;
+}
+
+/* Individual category row */
+.category-performance-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  background: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-bottom-width: 4px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+/* Category color dot */
+.category-perf-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;                          /* Don't shrink */
+}
+
+/* Category name */
+.category-perf-name {
+  font-weight: 700;
+  font-size: var(--text-base);
+  min-width: 140px;                        /* Consistent width for alignment */
+}
+
+/* Score text — "X correct, Y wrong out of Z" */
+.category-perf-text {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  flex: 1;                                 /* Take remaining space */
+}
+
+/* Small progress bar for category accuracy */
+.category-perf-bar {
+  width: 120px;
+  height: 8px;
+  background: var(--color-border);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+/* Fill of category progress bar */
+.category-perf-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: width 1s ease-out;           /* Animate on load */
+}
+
+/* === SECTION: MOTIVATIONAL MESSAGE === */
+/* Fun, encouraging message at the bottom of results */
+.motivational-message {
+  text-align: center;
+  padding: 24px;
+  margin-bottom: 32px;
+  background: var(--color-surface-2);      /* Light purple background */
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--color-primary-light);
+  animation: fadeIn 0.6s ease-out 0.7s both;
+}
+
+/* Motivational text — Fredoka One, colored */
+.motivational-text {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  color: var(--color-primary);
+  line-height: 1.4;
+}
+
+/* === SECTION: ACTION BUTTONS === */
+/* Row of action buttons at the bottom */
+.results-actions {
+  display: flex;
+  flex-wrap: wrap;                         /* Wrap on mobile */
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 32px;
+  animation: fadeIn 0.6s ease-out 0.8s both;
+}
+
+/* === SECTION: LIFETIME STATS MINI-CARD === */
+/* Small card showing all-time totals from localStorage */
+.lifetime-stats-card {
+  background: var(--color-surface-2);
+  border: 2px dashed var(--color-primary-light);     /* Dashed border — secondary style */
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  text-align: center;
+  animation: fadeIn 0.6s ease-out 0.9s both;
+}
+
+/* Heading inside lifetime stats card */
+.lifetime-stats-title {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  color: var(--color-primary);
+  margin-bottom: 12px;
+}
+
+/* Stats row inside the card */
+.lifetime-stats-row {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+/* Individual lifetime stat */
+.lifetime-stat {
+  text-align: center;
+}
+
+/* Large number for lifetime stat */
+.lifetime-stat-number {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  color: var(--color-text);
+}
+
+/* Label for lifetime stat */
+.lifetime-stat-label {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+/* === SECTION: CONFETTI OVERLAY === */
+/* Container for confetti animation pieces */
+.confetti-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;                    /* Don't block interactions */
+  z-index: 999;                            /* Below header, above content */
+  overflow: hidden;                        /* Prevent scrollbars */
+}
+
+/* === SECTION: RESPONSIVE — MOBILE === */
+@media (max-width: 767px) {
+  .results-percentage {
+    font-size: 56px;                       /* Smaller percentage on mobile */
+  }
+
+  .results-title {
+    font-size: var(--text-2xl);            /* Smaller title */
+  }
+
+  .score-breakdown {
+    flex-direction: column;                /* Stack items vertically */
+    gap: 16px;
+    padding: 20px;
+  }
+
+  .score-divider {
+    width: 60px;
+    height: 2px;                           /* Horizontal divider on mobile */
+  }
+
+  .category-performance-item {
+    flex-wrap: wrap;                       /* Wrap content */
+    gap: 8px;
+  }
+
+  .category-perf-name {
+    min-width: auto;                       /* Remove fixed width */
+  }
+
+  .category-perf-bar {
+    width: 100%;                           /* Full width on mobile */
+  }
+
+  .results-actions {
+    flex-direction: column;                /* Stack buttons */
+    align-items: center;
+  }
+
+  .results-actions .btn {
+    width: 100%;                           /* Full-width buttons */
+    max-width: 300px;
+  }
+}
+
+/* === SECTION: RESPONSIVE — TABLET === */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .results-container {
+    max-width: 600px;                      /* Slightly narrower on tablet */
+  }
+}

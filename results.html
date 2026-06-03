@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<!--
+  FILE: results.html
+  PURPOSE: Session results summary page — shown after completing a quiz.
+  Features: celebration header with emoji and percentage, score breakdown card
+  (correct vs wrong), category performance breakdown with accuracy bars,
+  motivational message, action buttons, and lifetime stats mini-card.
+-->
+<html lang="en">
+<head>
+  <!-- Meta tags for responsive design and character encoding -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Page title shown in browser tab -->
+  <title>CS Knowledge — Results</title>
+
+  <!-- Google Fonts: Nunito (body) and Fredoka One (display/headings) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- CSS stylesheets: global, animations, and results-specific -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/results.css">
+</head>
+<body>
+
+  <!-- === SECTION: RESULTS CONTAINER === -->
+  <!-- Main wrapper — centered max-width container -->
+  <div class="results-container">
+
+    <!-- === SECTION: CELEBRATION HEADER === -->
+    <!-- Hero area with celebration emoji, title, and large percentage -->
+    <div class="results-hero">
+      <!-- Large celebration emoji (trophy, party, brain, etc. based on score) -->
+      <span class="results-emoji" id="results-emoji">🏆</span>
+      <!-- Encouragement title based on score range -->
+      <h1 class="results-title" id="results-title">Outstanding!</h1>
+      <!-- Large percentage score — the main focus of the page -->
+      <div class="results-percentage" id="results-percentage">0%</div>
+      <!-- Subtitle text -->
+      <p class="results-subtitle">Session Complete</p>
+    </div>
+
+    <!-- === SECTION: SCORE BREAKDOWN CARD === -->
+    <!-- Card showing correct count, wrong count, total, duration, and level -->
+    <div class="card score-breakdown">
+      <!-- Three-column layout: correct count, divider, wrong count -->
+      <!-- Correct count — green number -->
+      <div class="score-item">
+        <span class="score-item-number correct" id="results-correct">0</span>
+        <span class="score-item-label">Correct</span>
+      </div>
+      <!-- Vertical divider line -->
+      <div class="score-divider"></div>
+      <!-- Wrong count — red number -->
+      <div class="score-item">
+        <span class="score-item-number wrong" id="results-wrong">0</span>
+        <span class="score-item-label">Wrong</span>
+      </div>
+
+      <!-- Secondary info row: total questions, duration, level, category -->
+      <div class="score-info">
+        <!-- Total questions answered -->
+        <span class="score-info-item">
+          Total: <span class="score-info-value" id="results-total">0 questions</span>
+        </span>
+        <!-- Session duration in minutes:seconds -->
+        <span class="score-info-item">
+          Duration: <span class="score-info-value" id="results-duration">0m 0s</span>
+        </span>
+        <!-- Level name -->
+        <span class="score-info-item">
+          Level: <span class="score-info-value" id="results-level">Basic</span>
+        </span>
+        <!-- Category filter (if any) -->
+        <span class="score-info-item">
+          Category: <span class="score-info-value" id="results-category">All</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- === SECTION: CATEGORY PERFORMANCE === -->
+    <!-- Breakdown of performance per category (counts only, no per-question detail) -->
+    <h2 class="category-performance-title">Category Breakdown</h2>
+    <!-- List of category performance items — rendered dynamically by JS -->
+    <div class="category-performance-list" id="category-performance-list">
+      <!-- Category performance items are injected here by UI.renderCategoryBreakdown() -->
+      <p style="color:var(--color-text-muted);text-align:center;">Loading breakdown...</p>
+    </div>
+
+    <!-- === SECTION: MOTIVATIONAL MESSAGE === -->
+    <!-- Fun, encouraging message based on level and score -->
+    <div class="motivational-message">
+      <p class="motivational-text" id="motivational-text">
+        Keep learning and growing!
+      </p>
+    </div>
+
+    <!-- === SECTION: ACTION BUTTONS === -->
+    <!-- Row of action buttons for next steps -->
+    <div class="results-actions">
+      <!-- "Try Again" — starts a new quiz with same level and category -->
+      <button class="btn btn-primary" id="btn-try-again">
+        🔄 Try Again
+      </button>
+      <!-- "Change Level" — back to home page -->
+      <button class="btn btn-secondary" id="btn-change-level">
+        🏠 Change Level
+      </button>
+    </div>
+
+    <!-- === SECTION: LIFETIME STATS MINI-CARD === -->
+    <!-- Small card showing all-time totals from localStorage -->
+    <div class="lifetime-stats-card">
+      <h3 class="lifetime-stats-title">📊 Lifetime Stats</h3>
+      <div class="lifetime-stats-row">
+        <!-- Total questions answered all time -->
+        <div class="lifetime-stat">
+          <span class="lifetime-stat-number" id="lifetime-total">0</span>
+          <span class="lifetime-stat-label">Total Questions</span>
+        </div>
+        <!-- Overall accuracy percentage -->
+        <div class="lifetime-stat">
+          <span class="lifetime-stat-number" id="lifetime-accuracy">0%</span>
+          <span class="lifetime-stat-label">Overall Accuracy</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- JavaScript files loaded at the end for performance -->
+  <!-- Questions database (2010 questions across 20 categories, 3 levels) -->
+  <script src="js/questions.js"></script>
+  <!-- Storage module for localStorage operations -->
+  <script src="js/storage.js"></script>
+  <!-- Quiz engine for session management and scoring -->
+  <script src="js/quiz-engine.js"></script>
+  <!-- UI module for DOM manipulation -->
+  <script src="js/ui.js"></script>
+  <!-- Router module for page navigation -->
+  <script src="js/router.js"></script>
+  <!-- Main app initialization (runs on DOMContentLoaded) -->
+  <script src="js/main.js"></script>
+</body>
+</html>

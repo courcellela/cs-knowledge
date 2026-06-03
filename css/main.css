@@ -1,0 +1,264 @@
+/*
+ * FILE: css/main.css
+ * PURPOSE: Global styles, CSS variables (design tokens), typography, and base layout
+ * This is the foundation stylesheet — every page imports it.
+ * Design philosophy: Cartoonish, friendly, colorful — inspired by Slack.ai's
+ * bold, dimensional, and warm visual language.
+ */
+
+/* === SECTION: CSS CUSTOM PROPERTIES (DESIGN TOKENS) === */
+/* Define the entire design system in one place. Inspired by Slack's aubergine-
+   based palette but evolved into a purple-centric CS study companion identity. */
+:root {
+  /* === COLOR PALETTE === */
+  /* Main background — soft lavender white, like Slack's off-white but warmer */
+  --color-bg: #f8f6ff;
+  /* Pure white surface for cards and content areas */
+  --color-surface: #ffffff;
+  /* Light purple tint for secondary surfaces and hover states */
+  --color-surface-2: #f0edff;
+
+  /* Primary palette — warm, energetic purple (inspired by Slack's aubergine but brighter) */
+  --color-primary: #6c47ff;        /* Vivid purple — main brand color for buttons and accents */
+  --color-primary-light: #9b7fff;  /* Lighter purple for hover states and gradients */
+  --color-primary-dark: #4d2ee6;   /* Darker purple for pressed states and borders */
+
+  /* Accent colors — used for categories, level badges, and status indicators */
+  --color-green: #22c55e;          /* Success / correct answer states */
+  --color-red: #ef4444;            /* Error / incorrect answer states */
+  --color-yellow: #fbbf24;         /* Warning / streak milestones */
+  --color-orange: #f97316;         /* Intermediate level accent */
+  --color-pink: #ec4899;           /* Advanced level accent */
+  --color-cyan: #06b6d4;           /* Basic level accent */
+  --color-teal: #14b8a6;           /* Networking category color */
+  --color-indigo: #6366f1;         /* AI / Machine Learning category color */
+
+  /* Level-specific colors for badges and themed elements */
+  --level-basic: #06b6d4;          /* Cyan — approachable, beginner-friendly */
+  --level-intermediate: #f97316;   /* Orange — warming up, getting comfortable */
+  --level-advanced: #ec4899;       /* Pink — challenging, exciting, expert territory */
+
+  /* Neutral tones — text, borders, muted elements */
+  --color-text: #1e1b4b;           /* Deep indigo-black — main text, high contrast */
+  --color-text-muted: #6b7280;     /* Gray — secondary text, descriptions, metadata */
+  --color-border: #e5e7eb;         /* Light gray — card borders, dividers */
+  --color-shadow: rgba(108, 71, 255, 0.12);  /* Purple-tinted shadow — cohesive with brand */
+
+  /* === SHAPE & SPACING TOKENS === */
+  /* Border radius scale — all values are generous for a cartoonish, friendly feel */
+  --radius-sm: 8px;                /* Small radius — badges, small elements */
+  --radius-md: 16px;               /* Medium radius — cards, containers */
+  --radius-lg: 24px;               /* Large radius — big cards, modals */
+  --radius-xl: 32px;               /* Extra large — special containers */
+  --radius-full: 9999px;           /* Full pill shape — buttons, badges */
+
+  /* === SHADOW TOKENS === */
+  /* Soft, purple-tinted shadows inspired by Slack's dimensional design */
+  --shadow-sm: 0 2px 8px var(--color-shadow);       /* Small — subtle elevation */
+  --shadow-md: 0 4px 20px var(--color-shadow);      /* Medium — card elevation */
+  --shadow-lg: 0 8px 40px var(--color-shadow);      /* Large — modal elevation */
+  /* Cartoon depth shadow — bottom-offset for a playful 3D button/card effect */
+  --shadow-card: 0 4px 0px rgba(108, 71, 255, 0.2);
+
+  /* === TYPOGRAPHY SCALE === */
+  /* Fredoka One: bold, cartoonish, playful — for headings and display text */
+  --font-display: 'Fredoka One', cursive;
+  /* Nunito: rounded, friendly, readable — for body text and UI elements */
+  --font-body: 'Nunito', sans-serif;
+  /* Type scale — from tiny labels to massive hero text */
+  --text-xs: 0.75rem;              /* 12px — badges, small labels */
+  --text-sm: 0.875rem;             /* 14px — secondary text */
+  --text-base: 1rem;               /* 16px — body text */
+  --text-lg: 1.125rem;             /* 18px — large body */
+  --text-xl: 1.25rem;              /* 20px — small headings */
+  --text-2xl: 1.5rem;              /* 24px — medium headings */
+  --text-3xl: 1.875rem;            /* 30px — section headings */
+  --text-4xl: 2.25rem;             /* 36px — page headings */
+  --text-5xl: 3rem;                /* 48px — hero display text */
+}
+
+/* === SECTION: GLOBAL RESET & BASE STYLES === */
+/* Remove default margins/padding, set consistent box-sizing across all elements */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Base HTML element — sets background, default font, and smooth scrolling */
+html {
+  scroll-behavior: smooth;         /* Smooth scroll for anchor links */
+  font-size: 16px;                 /* Base font size for rem calculations */
+}
+
+/* Body — applies the global background, font, text color, and minimum height */
+body {
+  font-family: var(--font-body);           /* Nunito — rounded, friendly body font */
+  background-color: var(--color-bg);        /* Soft lavender-white background */
+  color: var(--color-text);                 /* Deep indigo-black text for high contrast */
+  min-height: 100vh;                        /* Always fill the viewport height */
+  line-height: 1.6;                         /* Comfortable reading line height */
+  -webkit-font-smoothing: antialiased;       /* Smooth font rendering on WebKit */
+  -moz-osx-font-smoothing: grayscale;        /* Smooth font rendering on macOS Firefox */
+}
+
+/* === SECTION: TYPOGRAPHY UTILITIES === */
+/* Heading styles — all use the playful Fredoka One display font */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);  /* Fredoka One — bold, cartoonish headings */
+  line-height: 1.2;                  /* Tighter line height for headings */
+  color: var(--color-text);          /* Deep indigo-black for readability */
+}
+
+/* Paragraphs — comfortable spacing and max width for readability */
+p {
+  margin-bottom: 1rem;               /* Space between paragraphs */
+  max-width: 65ch;                    /* Optimal reading width (~65 characters) */
+}
+
+/* Links — inherit color by default, with underline on hover */
+a {
+  color: inherit;                     /* Inherit parent text color */
+  text-decoration: none;              /* Remove default underline */
+}
+
+/* === SECTION: UTILITY CLASSES === */
+/* Container — centers content with max-width for desktop layouts */
+.container {
+  width: 100%;
+  max-width: 1200px;                 /* Max width matches the spec */
+  margin: 0 auto;                    /* Center horizontally */
+  padding: 0 20px;                   /* Side padding for smaller screens */
+}
+
+/* Visually hidden — accessible hide for screen-reader-only content */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;                  /* Clip the content */
+  clip: rect(0, 0, 0, 0);           /* Legacy clip support */
+  border: 0;
+}
+
+/* === SECTION: BADGE COMPONENT === */
+/* Base badge — small pill-shaped label for levels, categories, and tags */
+.badge {
+  display: inline-block;             /* Inline-block so it hugs content width */
+  padding: 4px 10px;                 /* Compact padding for small size */
+  border-radius: var(--radius-full); /* Pill shape */
+  font-family: var(--font-body);     /* Body font for readability at small sizes */
+  font-weight: 700;                  /* Bold for visibility */
+  font-size: var(--text-xs);         /* Small text */
+  line-height: 1.3;                  /* Compact line height */
+  text-transform: uppercase;         /* All-caps for badge appearance */
+  letter-spacing: 0.03em;            /* Slight letter spacing for readability */
+}
+
+/* === SECTION: BUTTON COMPONENT === */
+/* Base button styles — all buttons inherit from this */
+.btn {
+  display: inline-flex;              /* Flex for icon + text alignment */
+  align-items: center;               /* Vertically center content */
+  justify-content: center;           /* Horizontally center content */
+  gap: 8px;                          /* Space between icon and text */
+  font-family: var(--font-body);     /* Nunito for readability */
+  font-weight: 700;                  /* Bold for emphasis */
+  font-size: var(--text-base);       /* Base font size */
+  padding: 12px 28px;                /* Comfortable padding */
+  border-radius: var(--radius-full); /* Fully rounded pill shape */
+  border: 2px solid currentColor;    /* Border matches text color */
+  cursor: pointer;                   /* Pointer cursor for interactivity */
+  transition: all 0.2s ease;         /* Smooth transitions for all states */
+  line-height: 1.2;                  /* Compact line height */
+  text-decoration: none;             /* No underline */
+}
+
+/* Primary button — solid purple with cartoon 3D bottom border effect */
+.btn-primary {
+  background: var(--color-primary);           /* Vivid purple fill */
+  color: #ffffff;                              /* White text for contrast */
+  border: 2px solid var(--color-primary-dark); /* Darker purple border */
+  border-bottom-width: 4px;                    /* Thicker bottom border for 3D cartoon effect */
+  box-shadow: var(--shadow-sm);                /* Subtle shadow for depth */
+}
+
+/* Primary button hover — slightly lighter background */
+.btn-primary:hover {
+  background: var(--color-primary-light);  /* Lighter purple on hover */
+  transform: translateY(-1px);              /* Lift slightly on hover */
+}
+
+/* Primary button active — pressed state with reduced bottom border */
+.btn-primary:active {
+  border-bottom-width: 2px;               /* Thinner bottom = button "presses in" */
+  transform: translateY(2px);              /* Moves down to simulate pressing */
+  box-shadow: none;                        /* Shadow disappears when pressed */
+}
+
+/* Secondary button — outlined style with purple border and text */
+.btn-secondary {
+  background: var(--color-surface);        /* White background */
+  color: var(--color-primary);             /* Purple text */
+  border: 2px solid var(--color-primary);  /* Purple border */
+  border-bottom-width: 4px;                /* Cartoon 3D bottom border */
+}
+
+/* Secondary button hover — adds background tint */
+.btn-secondary:hover {
+  background: var(--color-surface-2);   /* Light purple tint on hover */
+}
+
+/* Secondary button active — pressed state */
+.btn-secondary:active {
+  border-bottom-width: 2px;
+  transform: translateY(2px);
+}
+
+/* Disabled button state — grayed out, not clickable */
+.btn:disabled,
+.btn.disabled {
+  opacity: 0.5;                          /* Reduced opacity */
+  cursor: not-allowed;                    /* Not-allowed cursor */
+  pointer-events: none;                   /* Prevent any interaction */
+}
+
+/* === SECTION: CARD COMPONENT === */
+/* Base card — white surface with cartoon depth shadow and border */
+.card {
+  background: var(--color-surface);         /* White background */
+  border: 2px solid var(--color-border);    /* Light gray border */
+  border-bottom-width: 4px;                 /* Thicker bottom for cartoon depth */
+  border-radius: var(--radius-lg);          /* Large rounded corners */
+  box-shadow: var(--shadow-card);           /* Cartoon depth shadow */
+  padding: 24px;                            /* Comfortable internal padding */
+}
+
+/* === SECTION: PAGE TRANSITIONS === */
+/* Fade-in animation applied to page content on load */
+.page-enter {
+  animation: fadeIn 0.4s ease-out;          /* 0.4s fade-in */
+}
+
+/* === SECTION: SCROLLBAR STYLING === */
+/* Custom scrollbar for WebKit browsers — matches the friendly design */
+::-webkit-scrollbar {
+  width: 8px;                               /* Thin scrollbar */
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg);              /* Match page background */
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-primary-light);   /* Purple scrollbar thumb */
+  border-radius: var(--radius-full);        /* Rounded thumb */
+}
+
+/* === SECTION: RESPONSIVE BREAKPOINT MIXINS === */
+/* These are applied in each page's specific CSS file */
+/* Mobile: < 768px, Tablet: 768-1024px, Desktop: > 1024px */

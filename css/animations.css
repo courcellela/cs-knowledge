@@ -1,0 +1,247 @@
+/*
+ * FILE: css/animations.css
+ * PURPOSE: All CSS keyframe animations and transitions used across the application.
+ * These bring the cartoonish, playful energy to the UI — bouncy counters,
+ * sliding question cards, and celebratory effects.
+ */
+
+/* === SECTION: BOUNCE IN (COUNTERS) === */
+/*
+ * Used when the correct/wrong counters update.
+ * Quick scale overshoot then settle — gives a satisfying "pop" feeling.
+ * The element starts slightly larger (scale 1.3), then bounces back to normal.
+ */
+@keyframes bounceIn {
+  0% {
+    transform: scale(1);        /* Normal size at start */
+  }
+  40% {
+    transform: scale(1.3);      /* Overshoot — grow larger */
+  }
+  70% {
+    transform: scale(0.95);     /* Undershoot — shrink slightly */
+  }
+  100% {
+    transform: scale(1);        /* Settle at normal size */
+  }
+}
+
+/* Utility class to trigger the bounce animation */
+.animate-bounce-in {
+  animation: bounceIn 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);  /* Bouncy easing curve */
+}
+
+/* === SECTION: SLIDE IN FROM RIGHT (NEW QUESTION CARD) === */
+/*
+ * Used when transitioning to the next question.
+ * The new card slides in from the right with a bouncy ease-out curve.
+ */
+@keyframes slideInRight {
+  0% {
+    transform: translateX(80px);   /* Start off to the right */
+    opacity: 0;                    /* Invisible at start */
+  }
+  100% {
+    transform: translateX(0);      /* End at normal position */
+    opacity: 1;                    /* Fully visible */
+  }
+}
+
+/* Utility class for the entering question card */
+.animate-slide-in-right {
+  animation: slideInRight 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);  /* Bouncy overshoot easing */
+}
+
+/* === SECTION: SLIDE OUT TO LEFT (CURRENT QUESTION CARD) === */
+/*
+ * Used when the current question card exits.
+ * Slides left and fades out to make room for the next question.
+ */
+@keyframes slideOutLeft {
+  0% {
+    transform: translateX(0);      /* Start at normal position */
+    opacity: 1;                    /* Fully visible */
+  }
+  100% {
+    transform: translateX(-80px);  /* Slide off to the left */
+    opacity: 0;                    /* Fade out */
+  }
+}
+
+/* Utility class for the exiting question card */
+.animate-slide-out-left {
+  animation: slideOutLeft 0.3s ease-in forwards;  /* Slightly faster, ease-in for natural exit */
+}
+
+/* === SECTION: FADE IN (PAGE LOAD) === */
+/*
+ * General fade-in for page content on initial load.
+ * Simple opacity transition with slight upward movement.
+ */
+@keyframes fadeIn {
+  0% {
+    opacity: 0;                    /* Start invisible */
+    transform: translateY(10px);   /* Start slightly below */
+  }
+  100% {
+    opacity: 1;                    /* End fully visible */
+    transform: translateY(0);      /* End at normal position */
+  }
+}
+
+/* Utility class for page enter animation */
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out;
+}
+
+/* === SECTION: PROGRESS BAR FILL === */
+/*
+ * Bouncy fill animation for the quiz progress bar.
+ * Overshoots slightly past the target width then settles back.
+ */
+@keyframes progressFill {
+  0% {
+    width: 0%;                     /* Start empty */
+  }
+  80% {
+    width: calc(var(--progress-target) + 5%);  /* Overshoot past target */
+  }
+  100% {
+    width: var(--progress-target);  /* Settle at exact target */
+  }
+}
+
+/* === SECTION: PULSE (COUNTER CIRCLES) === */
+/*
+ * Subtle, continuous pulse effect for the counter circles.
+ * Draws attention without being distracting.
+ */
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);           /* Normal size */
+  }
+  50% {
+    transform: scale(1.05);        /* Slight grow in middle */
+  }
+}
+
+/* Utility class for pulsing elements */
+.animate-pulse {
+  animation: pulse 2s ease-in-out infinite;  /* Infinite loop, slow and gentle */
+}
+
+/* === SECTION: WIGGLE (LEVEL CARDS ON HOVER) === */
+/*
+ * Playful wiggle animation when hovering over level selector cards.
+ * A quick side-to-side shake that feels fun and responsive.
+ */
+@keyframes wiggle {
+  0%, 100% {
+    transform: rotate(0deg);       /* Neutral position */
+  }
+  20% {
+    transform: rotate(-2deg);      /* Tilt left */
+  }
+  40% {
+    transform: rotate(2deg);       /* Tilt right */
+  }
+  60% {
+    transform: rotate(-1deg);      /* Small tilt left */
+  }
+  80% {
+    transform: rotate(1deg);       /* Small tilt right */
+  }
+}
+
+/* Utility class for wiggle on hover */
+.animate-wiggle:hover {
+  animation: wiggle 0.5s ease-in-out;
+}
+
+/* === SECTION: FLOAT (DECORATIVE ELEMENTS) === */
+/*
+ * Gentle floating up-and-down for decorative elements.
+ * Creates a calm, whimsical atmosphere.
+ */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);      /* Neutral position */
+  }
+  50% {
+    transform: translateY(-10px);  /* Float up */
+  }
+}
+
+/* Utility class for floating animation */
+.animate-float {
+  animation: float 3s ease-in-out infinite;  /* Slow, continuous float */
+}
+
+/* === SECTION: CONFETTI DROP (HIGH SCORE CELEBRATION) === */
+/*
+ * Celebratory confetti effect for scores 90% and above.
+ * Multiple colored squares fall from the top with staggered delays.
+ */
+@keyframes confettiDrop {
+  0% {
+    transform: translateY(-100vh) rotate(0deg);  /* Start above viewport */
+    opacity: 1;                                   /* Fully visible */
+  }
+  100% {
+    transform: translateY(100vh) rotate(720deg);  /* Fall below viewport, spinning */
+    opacity: 0;                                   /* Fade out at bottom */
+  }
+}
+
+/* Confetti piece — small colored square that falls from top */
+.confetti-piece {
+  position: fixed;                   /* Fixed to viewport for full-screen effect */
+  width: 10px;                       /* Small square */
+  height: 10px;
+  border-radius: 2px;                /* Slightly rounded corners */
+  animation: confettiDrop 3s ease-in forwards;  /* Fall animation */
+  pointer-events: none;              /* Don't block clicks */
+  z-index: 1000;                     /* On top of everything */
+}
+
+/* === SECTION: SHAKE (ANSWER SELECTION) === */
+/*
+ * Shake animation for answer buttons when selected.
+ * Gives haptic-like feedback without being green/red.
+ */
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0);        /* Neutral position */
+  }
+  25% {
+    transform: translateX(-4px);     /* Shake left */
+  }
+  75% {
+    transform: translateX(4px);      /* Shake right */
+  }
+}
+
+.animate-shake {
+  animation: shake 0.3s ease-in-out;
+}
+
+/* === SECTION: COUNTER UPDATE (SPECIFIC BOUNCE) === */
+/*
+ * Specialized bounce for counter number changes.
+ * Quick scale pulse that settles immediately.
+ */
+@keyframes counterPop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);           /* Pop bigger */
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-counter-pop {
+  animation: counterPop 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+}
